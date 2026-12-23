@@ -73,9 +73,9 @@ cd sttflow
 python examples/listen.py
 ```
 
-Say “Hey Nano”, then speak when the example prints “Speak now.” It prints one
-transcription and exits. If the wait for speech times out, it exits without a
-transcription. Press Ctrl+C to quit while waiting.
+Say “Hey Nano”, then speak when the example prints “Speak now.” It prints the
+transcription and starts listening again, including after a speech timeout.
+Press Ctrl+C to quit.
 
 The first run downloads the default models. Subsequent runs with the default
 configuration work offline once the models are cached.

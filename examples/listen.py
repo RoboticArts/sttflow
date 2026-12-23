@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Listen for one phrase and print its transcription."""
+"""Continuously listen for phrases and print their transcriptions."""
 
 import sys
 
@@ -16,10 +16,11 @@ def show_stage(feedback):
 def main():
     stt.initialize()
     try:
-        operation = stt.listen(on_feedback=show_stage)
-        operation.wait_for_completion()
-        if text := operation.result():
-            print(text)
+        while True:
+            operation = stt.listen(on_feedback=show_stage)
+            operation.wait_for_completion()
+            if text := operation.result():
+                print(text)
     except KeyboardInterrupt:
         pass
     finally:
